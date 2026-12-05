@@ -31,6 +31,15 @@ colors:
   ink-warm: "#7c4a15"
   text-warm: "#e2d8c5"
   text-ice: "#cbd5e1"
+  text-placeholder: "#94a3b8"
+  ink-soft: "#1a1a1a"
+  parchment-cream: "#fffdf7"
+  parchment-edge: "#f7ebd2"
+  parchment-lining: "#e5cfa2"
+  parchment-crease: "#ebd5ab"
+  parchment-rod: "#e9d5a7"
+  red-garnet: "#9b0b18"
+  red-seal-hi: "#d91e30"
   emerald: "#065f46"
   emerald-mid: "#047857"
   emerald-light: "#34d399"
@@ -46,6 +55,12 @@ typography:
   script:
     fontFamily: "'Great Vibes', cursive"
     fontSize: "2.95rem"
+    fontWeight: 400
+    lineHeight: 1.08
+    letterSpacing: "0em"
+  script-cert:
+    fontFamily: "'Great Vibes', cursive"
+    fontSize: "2.75rem"
     fontWeight: 400
     lineHeight: 1.08
     letterSpacing: "0em"
@@ -67,11 +82,77 @@ typography:
     fontWeight: 400
     lineHeight: 1.66
     letterSpacing: "0em"
+  body-lg:
+    fontFamily: "'Nunito', system-ui, -apple-system, sans-serif"
+    fontSize: "1.02rem"
+    fontWeight: 400
+    lineHeight: 1.66
+    letterSpacing: "0em"
+  body-md:
+    fontFamily: "'Nunito', system-ui, -apple-system, sans-serif"
+    fontSize: "0.94rem"
+    fontWeight: 400
+    lineHeight: 1.5
+    letterSpacing: "0em"
+  body-caption:
+    fontFamily: "'Nunito', system-ui, -apple-system, sans-serif"
+    fontSize: "0.92rem"
+    fontWeight: 700
+    lineHeight: 1.45
+    letterSpacing: "0em"
   body-sm:
     fontFamily: "'Nunito', system-ui, -apple-system, sans-serif"
     fontSize: "0.88rem"
     fontWeight: 700
     lineHeight: 1.48
+    letterSpacing: "0em"
+  body-note:
+    fontFamily: "'Nunito', system-ui, -apple-system, sans-serif"
+    fontSize: "0.84rem"
+    fontWeight: 700
+    lineHeight: 1.45
+    letterSpacing: "0em"
+  body-xs:
+    fontFamily: "'Nunito', system-ui, -apple-system, sans-serif"
+    fontSize: "0.82rem"
+    fontWeight: 700
+    lineHeight: 1.35
+    letterSpacing: "0em"
+  script-card:
+    fontFamily: "'Great Vibes', cursive"
+    fontSize: "2.5rem"
+    fontWeight: 400
+    lineHeight: 1.08
+    letterSpacing: "0em"
+  script-env:
+    fontFamily: "'Great Vibes', cursive"
+    fontSize: "2.35rem"
+    fontWeight: 400
+    lineHeight: 1.05
+    letterSpacing: "0em"
+  script-min:
+    fontFamily: "'Great Vibes', cursive"
+    fontSize: "2.1rem"
+    fontWeight: 400
+    lineHeight: 1.08
+    letterSpacing: "0em"
+  script-modal:
+    fontFamily: "'Great Vibes', cursive"
+    fontSize: "1.85rem"
+    fontWeight: 400
+    lineHeight: 1.1
+    letterSpacing: "0em"
+  display-min:
+    fontFamily: "'Cinzel', Georgia, serif"
+    fontSize: "1.5rem"
+    fontWeight: 800
+    lineHeight: 1.18
+    letterSpacing: "0em"
+  headline-min:
+    fontFamily: "'Cinzel', Georgia, serif"
+    fontSize: "1.25rem"
+    fontWeight: 800
+    lineHeight: 1.22
     letterSpacing: "0em"
   label:
     fontFamily: "'Nunito', system-ui, -apple-system, sans-serif"
@@ -148,7 +229,7 @@ The palette pairs nocturnal Arctic navy grounds with tactile holiday paper, velv
 ### Neutral
 - **Polar Night** (`#0b132b`), **Polar Mid** (`#162244`), **Polar Hover** (`#1f2f5c`), **Polar Glow** (`#1b2a52`), and **Polar Deep** (`#060a17`): Full-viewport radial backdrop, secondary buttons, and floating utility bar surface.
 - **Warm Parchment** (`#fdf6e3`), **Parchment Light** (`#fffaf0`), **Parchment Band** (`#faeccb`), and **Parchment Dim** (`#efe1c1`): Physical paper surfaces for the envelope interior, Nice List scroll, workshop letter, wish ribbon, and HD certificate.
-- **Sepia Ink** (`#3d2514`), **Muted Sepia** (`#6e4a2f`), **Warm Sepia** (`#7c4a15`), **Warm Text** (`#e2d8c5`), and **Ice Text** (`#cbd5e1`): High-contrast reading ink across parchment and polar-night grounds.
+- **Sepia Ink** (`#3d2514`), **Muted Sepia** (`#6e4a2f`), **Warm Sepia** (`#7c4a15`), **Warm Text** (`#e2d8c5`), **Ice Text** (`#cbd5e1`), and **Muted Placeholder** (`#94a3b8`, ≥4.5:1 on `#060a17` input surface): High-contrast reading ink across parchment and polar-night grounds.
 
 ### Named Rules
 **The Grounded Contrast Rule.** Headings on polar-night backgrounds use solid `#f5d77f` rather than CSS `background-clip: text` gradients; white text on emerald actions uses `#065f46`–`#047857` (never bright `#10b981`); QR codes always sit on `#ffffff` quiet zones.
@@ -179,7 +260,7 @@ Single-column centered stage (`min-height: 100dvh`) with a fixed translucent top
 
 ## Elevation & Depth
 
-Surfaces rely on crisp border definition (`1.5px–2.5px` gold or crimson strokes) and neutral dark offset elevation shadows (`0 24px 50px -12px rgba(0, 0, 0, 0.65)`) rather than zero-offset chromatic glows.
+Surfaces rely on crisp border definition (`1.5px–2.5px` gold or crimson strokes) and neutral dark offset elevation shadows (`0 22px 44px -12px rgba(0, 0, 0, 0.65)`) rather than zero-offset chromatic glows or expensive `backdrop-filter` blur layers. Devices with `deviceMemory <= 2`, `<= 2` CPU cores, or `saveData` automatically activate `.low-end-device` to soften shadow spreads and disable ambient pulsing loops.
 
 ## Shapes
 

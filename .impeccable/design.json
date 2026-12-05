@@ -8,7 +8,7 @@
         "role": "primary",
         "displayName": "Crimson Velvet",
         "canonical": "#7a0c18",
-        "tonalRamp": ["#2c0408", "#45060d", "#52060e", "#610710", "#680711", "#7a0c18", "#910e1c", "#a61120"]
+        "tonalRamp": ["#2c0408", "#45060d", "#52060e", "#610710", "#680711", "#7a0c18", "#910e1c", "#9b0b18", "#a61120", "#d91e30"]
       },
       "gold": {
         "role": "primary",
@@ -20,13 +20,13 @@
         "role": "neutral",
         "displayName": "Polar Night",
         "canonical": "#0b132b",
-        "tonalRamp": ["#060a17", "#0b132b", "#111c3b", "#162244", "#1b2a52", "#1f2f5c", "#5c74ad", "#cbd5e1"]
+        "tonalRamp": ["#060a17", "#0b132b", "#111c3b", "#162244", "#1b2a52", "#1f2f5c", "#5c74ad", "#94a3b8", "#cbd5e1"]
       },
       "parchment": {
         "role": "neutral",
         "displayName": "Warm Parchment",
         "canonical": "#fdf6e3",
-        "tonalRamp": ["#3d2514", "#6e4a2f", "#7c4a15", "#cbb18b", "#efe1c1", "#faeccb", "#fdf6e3", "#fffaf0"]
+        "tonalRamp": ["#1a1a1a", "#3d2514", "#6e4a2f", "#7c4a15", "#cbb18b", "#e5cfa2", "#e9d5a7", "#ebd5ab", "#efe1c1", "#f7ebd2", "#faeccb", "#fdf6e3", "#fffaf0", "#fffdf7"]
       },
       "emerald": {
         "role": "secondary",
@@ -50,7 +50,7 @@
       { "name": "button-elevation", "value": "0 10px 26px -6px rgba(0, 0, 0, 0.55)", "purpose": "Tactile lift under primary pill CTAs." }
     ],
     "motion": [
-      { "name": "ease-out-expo", "value": "cubic-bezier(0.22, 1, 0.36, 1)", "purpose": "Step entrance, envelope letter rise, and approval stamp slam." }
+      { "name": "ease-out-expo", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Step entrance, envelope letter rise, pocket occlusion settle, and approval stamp slam." }
     ],
     "breakpoints": [
       { "name": "sm-header", "value": "560px" },

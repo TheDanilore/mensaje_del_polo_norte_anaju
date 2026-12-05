@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-Single self-contained static HTML file (`index.html`) with embedded CSS and vanilla JavaScript. No framework, bundler, or backend server is required so the experience can be opened directly from a browser or static link.
+Static zero-build web bundle consisting of `index.html` (semantic markup shell), `styles/main.css`, `styles/print.css` (`media="print"`), `js/app.js` (core flow, SnowEngine, Web Audio & media lifecycle), lazy-loaded `js/keepsake-export.js` (`toBlob` PNG & QR export), and the local video asset `papa-noel-anaju.mp4`. No framework, bundler, or backend server is required for static hosting (e.g., Vercel) or local `file://` opening.
 
 ## Users
 
@@ -37,8 +37,8 @@ The experience unfolds sequentially across **5 distinct steps**, showing only on
 - **Single-recipient focus:** Built exclusively for Anaju (`nombre: "Anaju"`, `edad: "3"`, `ciudad: "Chimbote"`, `genero: "f"`). Recipient-facing screens must stay free of template-builder or admin clutter.
 - **Sequential presentation:** Strictly one section/step is visible on screen at any given time, with clear progression (and ability to navigate back or replay).
 - **Audio & motion controls:** Includes optional toggleable snowfall and synthesized Web Audio music box (Jingle Bells) that automatically ducks volume whenever Santa speaks or plays media, plus full `prefers-reduced-motion` support.
-- **Keepsake generation:** Generates an in-browser Canvas PNG certificate (`1754x1240`) with embedded scannable QR code (`qrcodejs`), plus clean `@media print` A4 formatting for both the QR ornament and certificate.
-- **Zero-build constraint:** Must remain a single standalone `index.html` file (CDN scripts only where lightweight and standard, e.g., `qrcodejs` and Google Fonts).
+- **Keepsake generation:** Lazy-loads `js/keepsake-export.js` and `qrcodejs` only on Step 4 idle / Step 5, encoding Certificate (`1754×1240`, or `1240×877` on `≤2 GB` RAM devices) and QR ornament PNGs via `canvas.toBlob()` + `URL.createObjectURL()` (with immediate canvas disposal `width = 0`), plus isolated `styles/print.css` (`media="print"`) A4 formatting.
+- **Static deployment friendly & low-RAM resilient:** Slim semantic `index.html` (`~30 KB`) + modular static assets paired with `./papa-noel-anaju.mp4` (releasing video decoder buffers when leaving Step 2, pausing snowfall during playback, and activating `.low-end-device` lightweight rendering when `deviceMemory <= 2` / `saveData`).
 
 ## Evidence on Hand
 
@@ -46,7 +46,7 @@ The experience unfolds sequentially across **5 distinct steps**, showing only on
 - `Mensaje del Polo Norte 2026.html`: Reference step-by-step full-viewport flow (`.screen.on`), parchment approval stamp, vertical 9:16 phone/call presentation, and certificate screen.
 - `mensaje_del_polo_norte_2026.html`: Earlier multi-section scroll prototype with airmail envelope, parchment rods, and letter card.
 - `code.html`: Reference design-token structure, header folio bar, waveform audio timer, structured achievement/gift cards, and dashed cut-out QR ornament card.
-- **Embedded Santa video:** A 10-second `1280×720` (`16:9`) MP4 video of Santa speaking directly to Anaju is embedded as a `data:video/mp4;base64,...` URI inside `index.html`, with `#mode-demo` (synthesized Spanish voice + subtitles) retained as automatic fallback if playback fails.
+- **Santa video asset (`papa-noel-anaju.mp4`):** A 10-second `1280×720` (`16:9`) MP4 video of Santa speaking directly to Anaju, referenced via `./papa-noel-anaju.mp4`, with `#mode-demo` (synthesized Spanish voice + subtitles) retained as automatic fallback if playback fails.
 
 ## Product Principles
 
