@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-04T23:39:00Z",
+  "title": "Design System: Mensaje del Polo Norte 2026 — Anaju",
+  "extensions": {
+    "colorMeta": {
+      "red-velvet": {
+        "role": "primary",
+        "displayName": "Crimson Velvet",
+        "canonical": "#7a0c18",
+        "tonalRamp": ["#2c0408", "#45060d", "#52060e", "#610710", "#680711", "#7a0c18", "#910e1c", "#a61120"]
+      },
+      "gold": {
+        "role": "primary",
+        "displayName": "Polar Gold",
+        "canonical": "#d4af37",
+        "tonalRamp": ["#6e5109", "#8a6205", "#9a7411", "#b8860b", "#d4af37", "#f5d77f", "#fde68a", "#fff0b8"]
+      },
+      "polar-night": {
+        "role": "neutral",
+        "displayName": "Polar Night",
+        "canonical": "#0b132b",
+        "tonalRamp": ["#060a17", "#0b132b", "#111c3b", "#162244", "#1b2a52", "#1f2f5c", "#5c74ad", "#cbd5e1"]
+      },
+      "parchment": {
+        "role": "neutral",
+        "displayName": "Warm Parchment",
+        "canonical": "#fdf6e3",
+        "tonalRamp": ["#3d2514", "#6e4a2f", "#7c4a15", "#cbb18b", "#efe1c1", "#faeccb", "#fdf6e3", "#fffaf0"]
+      },
+      "emerald": {
+        "role": "secondary",
+        "displayName": "Deep Emerald",
+        "canonical": "#065f46",
+        "tonalRamp": ["#022c22", "#064e3b", "#065f46", "#047857", "#059669", "#10b981", "#34d399", "#ecfdf5"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Cinzel Display", "purpose": "Step titles and official North Pole seals." },
+      "script": { "displayName": "Great Vibes Script", "purpose": "Anaju's name, letter salutation, and Santa's signature." },
+      "headline": { "displayName": "Cinzel Headline", "purpose": "Parchment scroll and certificate headers." },
+      "title": { "displayName": "Cinzel Title", "purpose": "Santa identity header in Step 2." },
+      "body": { "displayName": "Nunito Body", "purpose": "Subtitles, letter narrative, and action buttons." },
+      "body-sm": { "displayName": "Nunito Secondary", "purpose": "Ghost actions, ledger values, and supporting notes." },
+      "label": { "displayName": "Nunito Label", "purpose": "Folio metadata, status pills, and verification badges." },
+      "mono": { "displayName": "Tabular Monospace", "purpose": "Call timers and folio registration codes." }
+    },
+    "shadows": [
+      { "name": "stage-card", "value": "0 24px 50px -12px rgba(0, 0, 0, 0.65)", "purpose": "Primary elevation shadow for cards and keepsake previews on polar night." },
+      { "name": "button-elevation", "value": "0 10px 26px -6px rgba(0, 0, 0, 0.55)", "purpose": "Tactile lift under primary pill CTAs." }
+    ],
+    "motion": [
+      { "name": "ease-out-expo", "value": "cubic-bezier(0.22, 1, 0.36, 1)", "purpose": "Step entrance, envelope letter rise, and approval stamp slam." }
+    ],
+    "breakpoints": [
+      { "name": "sm-header", "value": "560px" },
+      { "name": "sm-meta", "value": "600px" },
+      { "name": "sm-layout", "value": "640px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Pill Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Primary gold progression CTA between steps and keepsake PNG download.",
+      "html": "<button class=\"ds-btn-primary\">Leer Carta de Papá Noel</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 12px 24px; border-radius: 999px; border: 1.5px solid #fff0b8; background: linear-gradient(135deg, #f5d77f 0%, #d4af37 60%, #b8860b 100%); color: #2c070a; font-weight: 800; font-size: 0.95rem; cursor: pointer; transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), filter 0.2s ease; } .ds-btn-primary:hover { filter: brightness(1.06); transform: translateY(-1px); } .ds-btn-primary:focus-visible { outline: 2.5px solid #f5d77f; outline-offset: 3px; }"
+    },
+    {
+      "name": "Call Answer Button",
+      "kind": "button",
+      "refersTo": "button-call-answer",
+      "description": "High-contrast emerald CTA to answer Santa's North Pole call.",
+      "html": "<button class=\"ds-btn-call\">Contestar a Papá Noel</button>",
+      "css": ".ds-btn-call { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 13px 22px; border-radius: 999px; border: 1.5px solid rgba(167, 243, 208, 0.65); background: linear-gradient(135deg, #065f46 0%, #047857 100%); color: #ffffff; font-weight: 800; font-size: 0.98rem; cursor: pointer; } .ds-btn-call:focus-visible { outline: 2.5px solid #f5d77f; outline-offset: 3px; }"
+    },
+    {
+      "name": "Step Progress Navigation",
+      "kind": "nav",
+      "description": "Five-step sequential progress pill bar with disabled styling on unreached steps.",
+      "html": "<nav class=\"ds-step-nav\" aria-label=\"Pasos\"><button class=\"ds-step-dot\">1</button><button class=\"ds-step-dot\" aria-current=\"step\">2 · Papá Noel</button><button class=\"ds-step-dot\" disabled>3</button></nav>",
+      "css": ".ds-step-nav { display: inline-flex; align-items: center; gap: 3px; background: rgba(22, 34, 68, 0.9); border: 1px solid rgba(212, 175, 55, 0.35); padding: 2px 4px; border-radius: 999px; } .ds-step-dot { border: 0; background: transparent; color: #fdf6e3; min-height: 40px; min-width: 36px; padding: 0 8px; border-radius: 999px; font-size: 0.78rem; font-weight: 800; cursor: pointer; } .ds-step-dot[aria-current=\"step\"] { background: #d4af37; color: #060a17; } .ds-step-dot:disabled { opacity: 0.36; cursor: not-allowed; }"
+    },
+    {
+      "name": "Workshop Letter Sheet",
+      "kind": "card",
+      "refersTo": "parchment-sheet",
+      "description": "Cream parchment letter sheet carrying Santa's greeting, full-bleed wish ribbon, and official SVG seal.",
+      "html": "<article class=\"ds-letter\"><h2>Carta del Taller</h2><p>Querida Anaju,</p></article>",
+      "css": ".ds-letter { border-radius: 24px; background: #fdf6e3; color: #3d2514; border: 2px solid rgba(212, 175, 55, 0.85); padding: 24px 22px; box-shadow: 0 24px 52px -12px rgba(0, 0, 0, 0.62); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "La Entrega Nocturna del Polo Norte",
+    "overview": "This design system orchestrates a calm, sequential Christmas 2026 keepsake crafted exclusively for Anaju (3 years old, Chimbote). Rather than stacking all holiday artifacts on a long scrolling page, the system stages each physical keepsake—a wax-sealed airmail envelope, a live North Pole call, a scrolled Nice List parchment with Chimbote registry metadata, a workshop letter with an integrated wish ribbon, and printable certificate/QR keepsakes—one screen at a time over a deep polar-night sky.",
+    "keyCharacteristics": [
+      "Deep polar-night canvas (#0b132b) anchoring crimson velvet (#7a0c18), brushed metallic gold (#d4af37 / #f5d77f), and warm cream parchment (#fdf6e3).",
+      "Four-voice typography: carved Cinzel serif for official decrees, Great Vibes calligraphy for Anaju's name and Santa's signature, rounded Nunito sans-serif for effortless family reading, and system monospace (ui-monospace) with tabular-nums for folio codes and call timers.",
+      "Strict single-step visibility with >=44px touch targets in the top utility bar (PN-2026-ANJ-03 folio, 5-step pills, snow/music OFF-slashed SVG toggles)."
+    ],
+    "rules": [
+      { "name": "The Grounded Contrast Rule", "body": "Headings on polar-night backgrounds use solid #f5d77f rather than CSS background-clip: text gradients; white text on emerald actions uses #065f46–#047857 (never bright #10b981); QR codes always sit on #ffffff quiet zones.", "section": "colors" },
+      { "name": "The Legible Floor Rule", "body": "Functional and micro-label text never drops below 0.75rem (12px), and letter-spacing stays <=0.05em to keep Spanish copy effortless to scan on mobile screens.", "section": "typography" }
+    ],
+    "dos": [
+      "Do show strictly one step screen at a time and route any return to Step 1 through replayEnvelope().",
+      "Do use bespoke inline SVG icons, illustrated Santa SVG art, and SVG stamps rather than raw emoji glyphs in UI controls.",
+      "Do guard QR generation against local file:// / localhost origins and await document.fonts.load before rendering Canvas PNG keepsakes."
+    ],
+    "donts": [
+      "Don't add eyebrow/kicker pills above main headings or use CSS gradient-clipped text.",
+      "Don't nest bordered card boxes inside parchment scrolls or letter sheets.",
+      "Don't include fictional placeholder children or generic template-editing modals."
+    ]
+  }
+}
